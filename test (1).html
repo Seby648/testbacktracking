@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Test Backtracking - Informatica</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    body {
+        font-family: 'Roboto Mono', monospace;
+        background: #0f0f0f;
+        color: #00ffcc;
+        margin: 0;
+        padding: 0;
+    }
+    h1 {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 2.5em;
+        animation: glow 1.5s infinite alternate;
+    }
+    @keyframes glow {
+        0% { text-shadow: 0 0 5px #00ffcc; }
+        100% { text-shadow: 0 0 20px #00ffcc; }
+    }
+    .container {
+        width: 80%;
+        margin: 30px auto;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    .card {
+        background: #111;
+        border: 2px solid #00ffcc;
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0 0 15px #00ffcc66;
+        animation: slideIn 1s ease forwards;
+    }
+    @keyframes slideIn {
+        0% {opacity:0; transform: translateY(50px);}
+        100% {opacity:1; transform: translateY(0);}
+    }
+    .card p {
+        font-size: 1.1em;
+    }
+    .options input[type=radio] {
+        margin-right: 10px;
+        transform: scale(1.2);
+        cursor: pointer;
+    }
+    .option-label {
+        display: block;
+        padding: 8px 12px;
+        margin: 5px 0;
+        border-radius: 8px;
+        border: 1px solid #00ffcc;
+        transition: 0.3s;
+    }
+    .option-label:hover {
+        background: #00ffcc22;
+    }
+    .correct {
+        background: #00ffcc55 !important;
+        border-color: #00ff00 !important;
+    }
+    .wrong {
+        background: #ff003355 !important;
+        border-color: #ff0000 !important;
+    }
+    button {
+        padding: 12px 30px;
+        margin-top: 20px;
+        background: #00ffcc;
+        color: #111;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 1.2em;
+        transition: 0.3s;
+        animation: pulse 2s infinite;
+    }
+    button:hover {
+        transform: scale(1.05);
+        background: #00ddaa;
+    }
+    @keyframes pulse {
+        0% { box-shadow: 0 0 5px #00ffcc; }
+        50% { box-shadow: 0 0 20px #00ffcc; }
+        100% { box-shadow: 0 0 5px #00ffcc; }
+    }
+    #rezultat {
+        text-align: center;
+        margin-top: 30px;
+        font-size: 1.5em;
+        animation: bounce 1s infinite alternate;
+        color: #00ffcc;
+    }
+    @keyframes bounce {
+        0% {transform: translateY(0);}
+        100% {transform: translateY(-10px);}
+    }
+</style>
+</head>
+<body>
+
+<h1>💻 Test Backtracking - Informatica</h1>
+
+<div class="container" id="quizContainer">
+
+<!-- 10 întrebări cu răspunsuri corecte -->
+<div class="card" data-correct="1">
+    <p>1️⃣ Ce este backtracking?</p>
+    <div class="options">
+        <label class="option-label"><input type="radio" name="q1" value="0"> Metodă iterativă</label>
+        <label class="option-label"><input type="radio" name="q1" value="1"> Metodă care construiește soluții pas cu pas și revine</label>
+        <label class="option-label"><input type="radio" name="q1" value="0"> Căutare binară</label>
+        <label class="option-label"><input type="radio" name="q1" value="0"> Sortare rapidă</label>
+    </div>
+</div>
+
+<div class="card" data-correct="1">
+    <p>2️⃣ Spațiul soluțiilor reprezintă:</p>
+    <div class="options">
+        <label class="option-label"><input type="radio" name="q2" value="0"> Doar soluțiile corecte</label>
+        <label class="option-label"><input type="radio" name="q2" value="1"> Toate soluțiile posibile</label>
+        <label class="option-label"><input type="radio" name="q2" value="0"> Doar permutările</label>
+        <label class="option-label"><input type="radio" name="q2" value="0"> Doar combinațiile</label>
+    </div>
+</div>
+
+<div class="card" data-correct="1">
+    <p>3️⃣ Câte șiruri de lungime 3 cu {1,2,3}?</p>
+    <div class="options">
+        <label class="option-label"><input type="radio" name="q3" value="0"> 9</label>
+        <label class="option-label"><input type="radio" name="q3" value="1"> 27</label>
+        <label class="option-label"><input type="radio" name="q3" value="0"> 6</label>
+        <label class="option-label"><input type="radio" name="q3" value="0"> 12</label>
+    </div>
+</div>
+
+<div class="card" data-correct="1">
+    <p>4️⃣ A 3-a permutare {1,2,3}?</p>
+    <div class="options">
+        <label class="option-label"><input type="radio" name="q4" value="0"> 132</label>
+        <label class="option-label"><input type="radio" name="q4" value="1"> 213</label>
+        <label class="option-label"><input type="radio" name="q4" value="0"> 231</label>
+        <label class="option-label"><input type="radio" name="q4" value="0"> 312</label>
+    </div>
+</div>
+
+<div class="card" data-correct="1">
+    <p>5️⃣ Câte submulțimi are {1,2,3}?</p>
+    <div class="options">
+        <label class="option-label"><input type="radio" name="q5" value="0"> 6</label>
+        <label class="option-label"><input type="radio" name="q5" value="1"> 8</label>
+        <label class="option-label"><input type="radio" name="q5" value="0"> 7</label>
+        <label class="option-label"><input type="radio" name="q5" value="0"> 5</label>
+    </div>
+</div>
+
+<div class="card" data-correct="1">
+    <p>6️⃣ Ce se verifică într-o funcție de validare backtracking?</p>
+    <div class="options">
+        <label class="option-label"><input type="radio" name="q6" value="1"> Dacă soluția parțială respectă restricțiile</label>
+        <label class="option-label"><input type="radio" name="q6" value="0"> Dacă soluția este sortată</label>
+        <label class="option-label"><input type="radio" name="q6" value="0"> Dacă șirul conține toate elementele</label>
+        <label class="option-label"><input type="radio" name="q6" value="0"> Dacă permutările sunt în ordine crescătoare</label>
+    </div>
+</div>
+
+<div class="card" data-correct="1">
+    <p>7️⃣ Două regine se atacă dacă sunt:</p>
+    <div class="options">
+        <label class="option-label"><input type="radio" name="q7" value="0"> Pe coloane diferite</label>
+        <label class="option-label"><input type="radio" name="q7" value="1"> Pe aceeași linie, coloană sau diagonală</label>
+        <label class="option-label"><input type="radio" name="q7" value="0"> Pe aceeași linie doar</label>
+        <label class="option-label"><input type="radio" name="q7" value="0"> Pe diagonale doar</label>
+    </div>
+</div>
+
+<div class="card" data-correct="1">
+    <p>8️⃣ Pentru n-regine, numărul de soluții posibile pentru n=4 este?</p>
+    <div class="options">
+        <label class="option-label"><input type="radio" name="q8" value="0"> 2</label>
+        <label class="option-label"><input type="radio" name="q8" value="1"> 2</label>
+        <label class="option-label"><input type="radio" name="q8" value="0"> 4</label>
+        <label class="option-label"><input type="radio" name="q8" value="0"> 6</label>
+    </div>
+</div>
+
+<div class="card" data-correct="1">
+    <p>9️⃣ Ce tip de probleme se rezolvă ușor cu backtracking?</p>
+    <div class="options">
+        <label class="option-label"><input type="radio" name="q9" value="1"> Probleme cu multe soluții posibile și restricții</label>
+        <label class="option-label"><input type="radio" name="q9" value="0"> Probleme de sortare simplă</label>
+        <label class="option-label"><input type="radio" name="q9" value="0"> Probleme cu un singur rezultat fix</label>
+        <label class="option-label"><input type="radio" name="q9" value="0"> Probleme liniare fără restricții</label>
+    </div>
+</div>
+
+<div class="card" data-correct="1">
+    <p>🔟 Diferența dintre backtracking și metoda iterativă:</p>
+    <div class="options">
+        <label class="option-label"><input type="radio" name="q10" value="1"> Backtracking încearcă și revine, iterativ merge doar înainte</label>
+        <label class="option-label"><input type="radio" name="q10" value="0"> Ambele explorează recursiv</label>
+        <label class="option-label"><input type="radio" name="q10" value="0"> Backtracking e mereu iterativ</label>
+        <label class="option-label"><input type="radio" name="q10" value="0"> Iterativ verifică restricțiile automat</label>
+    </div>
+</div>
+
+<button onclick="verifica()">Trimite ✅</button>
+<h2 id="rezultat"></h2>
+
+</div>
+
+<script>
+function verifica() {
+    let scor = 0;
+    const cards = document.querySelectorAll('.card');
+
+    cards.forEach(card => {
+        const corect = parseInt(card.dataset.correct);
+        const radio = card.querySelector('input[type="radio"]:checked');
+
+        card.querySelectorAll('.option-label').forEach(lbl => {
+            lbl.classList.remove('correct','wrong');
+        });
+
+        if(radio){
+            const label = radio.parentElement;
+            if(parseInt(radio.value) === corect){
+                label.classList.add('correct');
+                scor++;
+            } else {
+                label.classList.add('wrong');
+            }
+        }
+    });
+
+    document.getElementById('rezultat').innerHTML = "Scorul tău: " + scor + " / " + cards.length + " 🎉";
+}
+</script>
+
+</body>
+</html>
